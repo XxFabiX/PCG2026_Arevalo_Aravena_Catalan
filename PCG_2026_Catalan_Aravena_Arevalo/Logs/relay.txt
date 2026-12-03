@@ -3297,3 +3297,45 @@
 [2026-12-03T00:17:43.263Z] [INFO] log Shutdown request received from client editor-3596-cd606n
 [2026-12-03T00:17:43.266Z] [INFO] log Unity client requested immediate shutdown - shutting down now, reason: Shutdown requested by client
 [2026-12-03T00:17:43.268Z] [INFO] log Shutdown: Initiating graceful shutdown: Shutdown requested by client
+[2026-12-03T20:18:29.249Z] [INFO] relay.startup port=9001 mcpClientPort=9002 editorPid=416
+[2026-12-03T20:18:29.253Z] [INFO] log === RELAY SERVER STARTED === (unity-ai-relay v1.0.12-build.99)
+[2026-12-03T20:18:29.277Z] [INFO] log TLS trust: NODE_USE_SYSTEM_CA=on systemCAs=132 bundledCAs=145
+[2026-12-03T20:18:29.278Z] [INFO] log Starting relay server...
+[2026-12-03T20:18:29.278Z] [INFO] log Command line arguments: ["bun","B:/~BUN/root/relay_win.exe","--relay","--port","9001","--mcp-client-port","9002","--editor-pid","416","--shutdown-delay","180","--log-dir","C:\\Users\\Rafa\\Desktop\\PCG2026_Arevalo_Aravena_Catalan\\PCG_2026_Catalan_Aravena_Arevalo\\Logs"]
+[2026-12-03T20:18:29.279Z] [INFO] log Parsed config: {"port":9001,"mcpClientPort":9002,"editorPid":"416","shutdownDelaySeconds":180}
+[2026-12-03T20:18:29.280Z] [INFO] log Initializing relay components...
+[2026-12-03T20:18:29.281Z] [INFO] log Creating RelayEditor...
+[2026-12-03T20:18:29.295Z] [INFO] log WebSocket server started
+[2026-12-03T20:18:29.300Z] [INFO] log Relay server initialization completed
+[2026-12-03T20:18:29.301Z] [INFO] log MCP Client initialized at port: 9002
+[2026-12-03T20:18:29.310Z] [WARN] log [shell-env] Shell environment did not contain a PATH variable
+[2026-12-03T20:18:29.339Z] [INFO] log Unity MCP Relay server started | Port: 9002 | Endpoints: /mcp/start-server, /mcp/stop-server, /mcp/server-status, /mcp/call-tool
+[2026-12-03T20:18:29.501Z] [INFO] log Unity client connected with ID: editor-416-tbbkra (relay 1.0.12-build.99)
+[2026-12-03T20:18:29.502Z] [INFO] connection.established clientId=editor-416-tbbkra port=9001
+[2026-12-03T20:22:32.560Z] [INFO] log Domain reload signal received from client editor-416-tbbkra
+[2026-12-03T20:22:32.565Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-03T20:22:32.568Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-03T20:22:34.801Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-03T20:22:34.802Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-03T20:22:34.803Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-03T20:22:34.804Z] [WARN] connection.lost clientId=null
+[2026-12-03T20:22:34.805Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-03T20:22:34.807Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-03T20:22:45.683Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-03T20:22:45.684Z] [INFO] log Unity client connected with ID: editor-416-s1mezx (relay 1.0.12-build.99)
+[2026-12-03T20:22:45.686Z] [INFO] connection.established clientId=editor-416-s1mezx port=9001
+[2026-12-03T20:23:32.034Z] [INFO] log Domain reload signal received from client editor-416-s1mezx
+[2026-12-03T20:23:32.036Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-03T20:23:32.040Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-03T20:23:33.332Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-03T20:23:33.333Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-03T20:23:33.334Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-03T20:23:33.337Z] [WARN] connection.lost clientId=null
+[2026-12-03T20:23:33.340Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-03T20:23:33.343Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-03T20:23:42.516Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-03T20:23:42.516Z] [INFO] log Unity client connected with ID: editor-416-0akztn (relay 1.0.12-build.99)
+[2026-12-03T20:23:42.518Z] [INFO] connection.established clientId=editor-416-0akztn port=9001
+[2026-12-03T20:24:49.904Z] [INFO] log Shutdown request received from client editor-416-0akztn
+[2026-12-03T20:24:49.905Z] [INFO] log Unity client requested immediate shutdown - shutting down now, reason: Shutdown requested by client
+[2026-12-03T20:24:49.907Z] [INFO] log Shutdown: Initiating graceful shutdown: Shutdown requested by client

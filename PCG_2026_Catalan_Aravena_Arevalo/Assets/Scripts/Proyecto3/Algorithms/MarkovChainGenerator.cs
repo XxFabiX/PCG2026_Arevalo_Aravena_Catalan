@@ -98,12 +98,15 @@ namespace PokemonPCG.Algorithms
                 }
             }
 
+            int isolatedWaterRemoved = resultGrid.RemoveIsolatedWaterTiles((x, y) =>
+                !resultGrid.IsProtected(x, y) && (!useRegion || region.Contains(x, y)));
+
             return new GenerationResult
             {
                 Grid = resultGrid,
                 Success = true,
                 ContradictionsEncountered = 0,
-                StatusMessage = $"Markov ({ContextMode}) aplicado: {modifiedCount} celdas actualizadas, {skippedProtectedCount} protegidas conservadas."
+                StatusMessage = $"Markov ({ContextMode}) aplicado: {modifiedCount} celdas actualizadas, {skippedProtectedCount} protegidas conservadas, {isolatedWaterRemoved} tiles de agua aislados corregidos."
             };
         }
 

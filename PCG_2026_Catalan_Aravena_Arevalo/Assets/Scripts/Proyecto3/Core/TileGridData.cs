@@ -62,6 +62,41 @@ namespace PokemonPCG.Core
             Array.Clear(protectedMask, 0, protectedMask.Length);
         }
 
+        public int RemoveIsolatedWaterTiles(Func<int, int, bool> canModify = null)
+        {
+            bool[,] isolatedWater = new bool[width, height];
+            int removedCount = 0;
+
+            for (int y = 0; y < height; y++)
+            {
+                for (int x = 0; x < width; x++)
+                {
+                    if (GetTile(x, y) != TileType.Water)
+                        continue;
+
+                    bool hasWaterNeighbor =
+                        (IsInBounds(x, y - 1) && GetTile(x, y - 1) == TileType.Water) ||
+                        (IsInBounds(x + 1, y) && GetTile(x + 1, y) == TileType.Water) ||
+                        (IsInBounds(x, y + 1) && GetTile(x, y + 1) == TileType.Water) ||
+                        (IsInBounds(x - 1, y) && GetTile(x - 1, y) == TileType.Water);
+
+                    bool editable = !IsProtected(x, y) && (canModify == null || canModify(x, y));
+                    if (!hasWaterNeighbor && editable)
+                    {
+                        isolatedWater[x, y] = true;
+                        removedCount++;
+                    }
+                }
+            }
+
+            for (int y = 0; y < height; y++)
+                for (int x = 0; x < width; x++)
+                    if (isolatedWater[x, y])
+                        SetTile(x, y, TileType.Path, markProtected: false);
+
+            return removedCount;
+        }
+
         public TileGridData Clone()
         {
             var copy = new TileGridData(width, height);

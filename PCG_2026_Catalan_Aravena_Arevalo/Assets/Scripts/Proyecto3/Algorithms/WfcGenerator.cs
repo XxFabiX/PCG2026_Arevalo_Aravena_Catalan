@@ -198,14 +198,18 @@ namespace PokemonPCG.Algorithms
                             }
                         }
 
+                        int isolatedWaterRemoved = working.RemoveIsolatedWaterTiles((x, y) =>
+                            IsCellEditable(working, x, y, useRegion, region));
+
                         return new GenerationResult
                         {
                             Grid = working,
                             Success = true,
                             ContradictionsEncountered = contradictionsTotal,
-                            StatusMessage = contradictionsTotal == 0
+                            StatusMessage = (contradictionsTotal == 0
                                 ? "WFC completado sin contradicciones."
-                                : $"WFC completado tras resolver {contradictionsTotal} contradicción(es) mediante reintento local."
+                                : $"WFC completado tras resolver {contradictionsTotal} contradicción(es) mediante reintento local.")
+                                + $" {isolatedWaterRemoved} tiles de agua aislados corregidos."
                         };
                     }
 
