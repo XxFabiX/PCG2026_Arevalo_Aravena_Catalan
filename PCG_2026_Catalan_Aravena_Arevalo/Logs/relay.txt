@@ -3261,3 +3261,39 @@
 [2026-12-02T23:21:39.265Z] [INFO] log Shutdown request received from client editor-19924-fi6531
 [2026-12-02T23:21:39.266Z] [INFO] log Unity client requested immediate shutdown - shutting down now, reason: Shutdown requested by client
 [2026-12-02T23:21:39.268Z] [INFO] log Shutdown: Initiating graceful shutdown: Shutdown requested by client
+[2026-12-02T23:28:59.895Z] [INFO] relay.startup port=9001 mcpClientPort=9002 editorPid=20884
+[2026-12-02T23:28:59.901Z] [INFO] log === RELAY SERVER STARTED === (unity-ai-relay v1.0.12-build.99)
+[2026-12-02T23:28:59.923Z] [INFO] log TLS trust: NODE_USE_SYSTEM_CA=on systemCAs=93 bundledCAs=145
+[2026-12-02T23:28:59.923Z] [INFO] log Starting relay server...
+[2026-12-02T23:28:59.924Z] [INFO] log Command line arguments: ["bun","B:/~BUN/root/relay_win.exe","--relay","--port","9001","--mcp-client-port","9002","--editor-pid","20884","--shutdown-delay","180","--log-dir","C:\\Users\\jluis\\Desktop\\U\\PCG\\PCG2026_Arevalo_Aravena_Catalan\\PCG_2026_Catalan_Aravena_Arevalo\\Logs"]
+[2026-12-02T23:28:59.925Z] [INFO] log Parsed config: {"port":9001,"mcpClientPort":9002,"editorPid":"20884","shutdownDelaySeconds":180}
+[2026-12-02T23:28:59.926Z] [INFO] log Initializing relay components...
+[2026-12-02T23:28:59.926Z] [INFO] log Creating RelayEditor...
+[2026-12-02T23:28:59.949Z] [INFO] log WebSocket server started
+[2026-12-02T23:28:59.950Z] [INFO] log Relay server initialization completed
+[2026-12-02T23:28:59.950Z] [INFO] log MCP Client initialized at port: 9002
+[2026-12-02T23:28:59.961Z] [WARN] log [shell-env] Shell environment did not contain a PATH variable
+[2026-12-02T23:28:59.979Z] [INFO] log Unity MCP Relay server started | Port: 9002 | Endpoints: /mcp/start-server, /mcp/stop-server, /mcp/server-status, /mcp/call-tool
+[2026-12-02T23:29:00.003Z] [INFO] log Unity client connected with ID: editor-20884-kef22j (relay 1.0.12-build.99)
+[2026-12-02T23:29:00.004Z] [INFO] connection.established clientId=editor-20884-kef22j port=9001
+[2026-12-03T00:15:40.311Z] [INFO] log Shutdown request received from client editor-20884-kef22j
+[2026-12-03T00:15:40.323Z] [INFO] log Unity client requested immediate shutdown - shutting down now, reason: Shutdown requested by client
+[2026-12-03T00:15:40.330Z] [INFO] log Shutdown: Initiating graceful shutdown: Shutdown requested by client
+[2026-12-03T00:16:46.024Z] [INFO] relay.startup port=9001 mcpClientPort=9002 editorPid=3596
+[2026-12-03T00:16:46.026Z] [INFO] log === RELAY SERVER STARTED === (unity-ai-relay v1.0.12-build.99)
+[2026-12-03T00:16:46.044Z] [INFO] log TLS trust: NODE_USE_SYSTEM_CA=on systemCAs=93 bundledCAs=145
+[2026-12-03T00:16:46.045Z] [INFO] log Starting relay server...
+[2026-12-03T00:16:46.046Z] [INFO] log Command line arguments: ["bun","B:/~BUN/root/relay_win.exe","--relay","--port","9001","--mcp-client-port","9002","--editor-pid","3596","--shutdown-delay","180","--log-dir","C:\\Users\\jluis\\Desktop\\U\\PCG\\PCG2026_Arevalo_Aravena_Catalan\\PCG_2026_Catalan_Aravena_Arevalo\\Logs"]
+[2026-12-03T00:16:46.046Z] [INFO] log Parsed config: {"port":9001,"mcpClientPort":9002,"editorPid":"3596","shutdownDelaySeconds":180}
+[2026-12-03T00:16:46.048Z] [INFO] log Initializing relay components...
+[2026-12-03T00:16:46.048Z] [INFO] log Creating RelayEditor...
+[2026-12-03T00:16:46.056Z] [INFO] log WebSocket server started
+[2026-12-03T00:16:46.058Z] [INFO] log Relay server initialization completed
+[2026-12-03T00:16:46.064Z] [INFO] log MCP Client initialized at port: 9002
+[2026-12-03T00:16:46.073Z] [WARN] log [shell-env] Shell environment did not contain a PATH variable
+[2026-12-03T00:16:46.104Z] [INFO] log Unity MCP Relay server started | Port: 9002 | Endpoints: /mcp/start-server, /mcp/stop-server, /mcp/server-status, /mcp/call-tool
+[2026-12-03T00:16:46.526Z] [INFO] log Unity client connected with ID: editor-3596-cd606n (relay 1.0.12-build.99)
+[2026-12-03T00:16:46.527Z] [INFO] connection.established clientId=editor-3596-cd606n port=9001
+[2026-12-03T00:17:43.263Z] [INFO] log Shutdown request received from client editor-3596-cd606n
+[2026-12-03T00:17:43.266Z] [INFO] log Unity client requested immediate shutdown - shutting down now, reason: Shutdown requested by client
+[2026-12-03T00:17:43.268Z] [INFO] log Shutdown: Initiating graceful shutdown: Shutdown requested by client

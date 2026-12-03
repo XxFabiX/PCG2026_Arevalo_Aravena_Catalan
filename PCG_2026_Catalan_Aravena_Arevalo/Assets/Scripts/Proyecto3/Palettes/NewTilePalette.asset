@@ -17,24 +17,24 @@ MonoBehaviour:
   - tileType: 0
     displayName: Camino (C)
     prefab: {fileID: 0}
-    fallbackSprite: {fileID: 21300000, guid: 9c1f217331a22fa428b3db5b7aedef2d, type: 3}
+    fallbackSprite: {fileID: -351394494, guid: ec20b864f6916654c972b3c3b3a511ec, type: 3}
     editorTint: {r: 0.86, g: 0.78, b: 0.58, a: 1}
     isWalkable: 1
   - tileType: 1
     displayName: Hierba Alta (H)
     prefab: {fileID: 0}
-    fallbackSprite: {fileID: 21300000, guid: 2a74f3a27d5543141a0d68c9f9c810d6, type: 3}
+    fallbackSprite: {fileID: 1768019198, guid: ec20b864f6916654c972b3c3b3a511ec, type: 3}
     editorTint: {r: 0.32, g: 0.72, b: 0.34, a: 1}
     isWalkable: 1
   - tileType: 2
     displayName: "\xC1rbol (A)"
     prefab: {fileID: 0}
-    fallbackSprite: {fileID: 21300000, guid: da1f5565ab773274dbf5a664bc2e0fc6, type: 3}
+    fallbackSprite: {fileID: -752205144, guid: 06f5a3fb4ca23eb4e8b6c35e4e55ee49, type: 3}
     editorTint: {r: 0.14, g: 0.4, b: 0.18, a: 1}
     isWalkable: 0
   - tileType: 3
     displayName: Agua (W)
     prefab: {fileID: 0}
-    fallbackSprite: {fileID: 21300000, guid: 46399aefa0a734d478ab669c91940d6c, type: 3}
+    fallbackSprite: {fileID: 846079734, guid: ec20b864f6916654c972b3c3b3a511ec, type: 3}
     editorTint: {r: 0.24, g: 0.56, b: 0.88, a: 1}
     isWalkable: 0
