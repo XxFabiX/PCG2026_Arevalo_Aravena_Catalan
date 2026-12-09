@@ -9,10 +9,6 @@ using UnityEngine.UI;
 
 namespace PokemonPCG.Runtime
 {
-    /// <summary>
-    /// Player-build version of the PCG editor. It starts automatically in the
-    /// Proyecto3 scene so the algorithms can be demonstrated in a standalone build.
-    /// </summary>
     [RequireComponent(typeof(RectTransform))]
     public sealed class ProceduralMapRuntimeUI : MonoBehaviour
     {

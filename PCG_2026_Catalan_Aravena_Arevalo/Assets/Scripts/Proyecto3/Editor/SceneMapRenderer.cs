@@ -21,7 +21,7 @@ namespace PokemonPCG.Editor
 
             float size = Mathf.Max(0.1f, palette.TileSize);
 
-            // Centrar la grilla alrededor de (0, 0) para que no quede desplazada hacia abajo/derecha
+            //centrar grilla
             float offsetX = -((grid.Width - 1) * size) * 0.5f;
             float offsetY = ((grid.Height - 1) * size) * 0.5f;
 

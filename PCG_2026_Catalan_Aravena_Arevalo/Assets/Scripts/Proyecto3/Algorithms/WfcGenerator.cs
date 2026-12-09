@@ -107,13 +107,16 @@ namespace PokemonPCG.Algorithms
             var rng = seed.HasValue ? new System.Random(seed.Value) : new System.Random();
             int contradictionsTotal = 0;
 
+
+            //bucle para reintentar si aparece una cnotradiccion
             for (int attempt = 0; attempt <= maxRetries; attempt++)
             {
                 var working = baseGrid.Clone();
                 int w = working.Width;
                 int h = working.Height;
 
-                // Dominio de candidatos por celda
+                //domain y collapsed, si una celda es editable, domain[x,y] contiene todos los tipos de tile posibles, y collapsed[x,y] = false
+                //si una celda es fija o protegida, domain[x,y] contiene solo el tipo de tile fijo, y collapsed[x,y] = true
                 List<TileType>[,] domain = new List<TileType>[w, h];
                 bool[,] collapsed = new bool[w, h];
 
@@ -136,7 +139,7 @@ namespace PokemonPCG.Algorithms
                     }
                 }
 
-                // Propagar restricciones iniciales de las celdas fijas/protegidas
+                //antes de elegir ninguna celda, propagar restricciones desde celdas fijas y protegidas, si hay conflicto con protegidas, aborta y avisa sin sobreescribir el mapa
                 bool initialOk = Propagate(domain, w, h, out _, out _);
                 if (!initialOk)
                 {
@@ -244,6 +247,9 @@ namespace PokemonPCG.Algorithms
             conflictX = -1;
             conflictY = -1;
 
+
+            //usp una cola para revisar vecinos en las 4 direcciones
+            //si el dominio de alguna celda vacia ==0, se detecta contradiccion y se devuelve false
             Queue<(int x, int y)> queue = new();
             for (int y = 0; y < h; y++)
                 for (int x = 0; x < w; x++)
@@ -319,18 +325,38 @@ namespace PokemonPCG.Algorithms
             };
         }
 
-        private TileType PickWeighted(List<TileType> options, System.Random rng)
+        //colapsar una celda eligiendo un tile de la lista de candidatos, ponderado por frecuencia de aparición en el ejempl
+        //osea los tiles mas frecuentes es mas probable que se elija
+        //ahora esta versión multiplica x2.5 el peso de un tile si alguno de sus vecinos ya tiene ese tile para favorecer parches continuos
+        private TileType PickWeighted(List<TileType> options, System.Random rng, TileType?[] collapsedNeighbors = null)
         {
             int totalWeight = 0;
-            foreach (var opt in options)
-                totalWeight += Mathf.Max(1, tileWeights[opt]);
+            int[] weights = new int[options.Count];
+
+            for (int i = 0; i < options.Count; i++)
+            {
+                TileType opt = options[i];
+                int w = Mathf.Max(1, tileWeights[opt]);
+
+                if (collapsedNeighbors != null)
+                {
+                    for (int n = 0; n < collapsedNeighbors.Length; n++)
+                    {
+                        if (collapsedNeighbors[n].HasValue && collapsedNeighbors[n].Value == opt)
+                            w = Mathf.RoundToInt(w * 2.5f); // Favorece parches continuos
+                    }
+                }
+
+                weights[i] = w;
+                totalWeight += w;
+            }
 
             int roll = rng.Next(0, totalWeight);
             int acc = 0;
-            foreach (var opt in options)
+            for (int i = 0; i < options.Count; i++)
             {
-                acc += Mathf.Max(1, tileWeights[opt]);
-                if (roll < acc) return opt;
+                acc += weights[i];
+                if (roll < acc) return options[i];
             }
             return options[options.Count - 1];
         }

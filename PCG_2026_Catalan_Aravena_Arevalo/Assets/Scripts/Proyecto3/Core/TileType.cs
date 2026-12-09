@@ -4,10 +4,10 @@ namespace PokemonPCG.Core
 {
     public enum TileType
     {
-        Path = 0,       // C - Camino libre
-        TallGrass = 1,  // H - Hierba alta
-        Tree = 2,       // A - Árbol / Obstáculo
-        Water = 3       // W - Agua
+        Path = 0,       //C-CaminoLibre
+        TallGrass = 1,  //H-HiervaAlta
+        Tree = 2,       //A-Arbol
+        Water = 3       //W-Agua
     }
 
     public static class TileCodec
