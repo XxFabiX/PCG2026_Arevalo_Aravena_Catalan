@@ -87,19 +87,23 @@ La ventana personalizada `Window > Pokemon PCG > Mixed-Initiative Generator` (`P
 
 ## 5. Heurísticas y Optimización del Contenido (`PokemonRouteEvaluator`)
 
-Para guiar la co-creación, el sistema implementa dos heurísticas cuantificables normalizadas en el rango `[0, 1]`:
+Para guiar la co-creación, el sistema implementa tres heurísticas cuantificables normalizadas en el rango `[0, 1]`:
 
-1. **Conectividad Transitables (`connectivityScore` — Peso: 60%):**
+1. **Conectividad Transitables (`connectivityScore` — Peso: 50%):**
    * **Qué mide:** Utiliza una búsqueda en anchura (**BFS en 4 direcciones**) para encontrar el componente conexo más grande de celdas transitables (`Path` y `TallGrass`) y calcula su proporción respecto al total de celdas transitables del mapa.
    * **Por qué es relevante:** En una ruta estilo Pokémon, es crítico evitar que árboles o lagos dividan el nivel en islas inaccesibles para el jugador. Una puntuación de `1.00` garantiza que todo el terreno caminable está conectado.
-2. **Balance de Hierba Alta (`grassBalanceScore` — Peso: 40%):**
+2. **Balance de Hierba Alta (`grassBalanceScore` — Peso: 30%):**
    * **Qué mide:** Evalúa qué tan cerca está la proporción actual de hierba alta (`TallGrass`) respecto a un objetivo de diseño (`targetGrassRatio = 30%`, con una tolerancia aceptable de `±15%`).
    * **Por qué es relevante:** Demasiada hierba alta vuelve frustrante el avance del jugador por exceso de encuentros aleatorios; muy poca elimina la mecánica principal de exploración y captura de la ruta.
+3. **Cohesión Espacial (`cohesionScore` — Peso: 20%):**
+   * **Qué mide:** Calcula la fracción de celdas de la grilla que cuentan con al menos un vecino ortogonal (Norte, Sur, Este u Oeste) del mismo `TileType`.
+   * **Por qué es relevante:** Penaliza mapas con ruido visual o tiles sueltos dispersos, favoreciendo la formación de parches naturales de hierba, claros de camino y agrupaciones coherentes de árboles o agua.
+
 ### Fórmula de Puntuación Combinada y Optimización
 
-> `Score_total = (0.6 * Conectividad) + (0.4 * BalanceHierba)`
+> `Score_total = (0.5 * Conectividad) + (0.3 * BalanceHierba) + (0.2 * Cohesión)`
 
-* **Proceso de optimización:** Al solicitar una generación o refinamiento, el sistema genera **N** candidatos (`candidateCountForOptimization`, configurable de `1` a `15`), evalúa cada uno con `PokemonRouteEvaluator`, selecciona automáticamente el candidato con mayor `Score_total` y muestra en el panel **Antes vs. Después** el desglose de ambas heurísticas y el diferencial (`Δ`) obtenido antes de que el diseñador apruebe el cambio.
+* **Proceso de optimización:** Al solicitar una generación o refinamiento, el sistema genera **N** candidatos (`candidateCountForOptimization`, configurable de `1` a `15`), evalúa cada uno con `PokemonRouteEvaluator`, selecciona automáticamente el candidato con mayor `Score_total` y muestra en el panel **Antes vs. Después** el desglose de las tres heurísticas y el diferencial (`Δ`) obtenido antes de que el diseñador apruebe el cambio.
 
 ---
 
